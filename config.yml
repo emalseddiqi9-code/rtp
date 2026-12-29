@@ -1,0 +1,64 @@
+# RtpLock Konfiguration
+# Nachrichten nutzen MiniMessage: https://docs.advntr.dev/minimessage/format.html
+
+settings:
+  cooldown-seconds: 30
+  max-attempts: 40
+
+# Optional: Weltnamen fest vorgeben. Leer lassen = automatisch nach Dimension erkennen.
+worlds:
+  world: ""
+  nether: ""
+  end: ""
+
+# Radius um das Zentrum (center-x / center-z)
+radius:
+  world:
+    min: 200
+    max: 5000
+    center-x: 0
+    center-z: 0
+  nether:
+    min: 100
+    max: 1500
+    center-x: 0
+    center-z: 0
+  end:
+    # Standard: Hauptinsel. Für äußere Inseln z. B. min 1100, max 5000 setzen.
+    min: 20
+    max: 80
+    center-x: 0
+    center-z: 0
+
+messages:
+  prefix: "<dark_gray>[<gold>RTP</gold>]</dark_gray> "
+  no-permission: "<red>Dafür hast du keine Berechtigung."
+  players-only: "<red>Dieser Befehl ist nur für Spieler."
+  usage: "<gray>Benutzung: <yellow>/rtp <world|nether|end></yellow>"
+  usage-admin: "<gray>Admin: <yellow>/rtp <dimension> <lock|unlock|time <zeit>></yellow>, <yellow>/rtp time <dimension> <zeit></yellow>, <yellow>/rtp reload</yellow>"
+  unknown-dimension: "<red>Unbekannte Dimension. Nutze <yellow>world</yellow>, <yellow>nether</yellow> oder <yellow>end</yellow>."
+  invalid-time: "<red>Ungültige Zeit. Beispiele: <yellow>30m</yellow>, <yellow>2h</yellow>, <yellow>1d12h</yellow>, <yellow>1h30m15s</yellow>"
+  world-missing: "<red>Für <yellow>%dim%</yellow> wurde keine Welt gefunden."
+  # Gesperrt-Nachrichten
+  locked: "<red>%dim% ist gesperrt!"
+  locked-timer: "<red>%dim% ist gesperrt! <gray>Öffnet in <yellow>%time%</yellow>."
+  # Status bei /rtp
+  status-header: "<gray>--- <gold>RTP Status</gold> ---"
+  status-open: "<gray>%dim%: <green>offen"
+  status-locked: "<gray>%dim%: <red>gesperrt"
+  status-locked-timer: "<gray>%dim%: <red>gesperrt <gray>(Öffnet in <yellow>%time%</yellow>)"
+  # Teleport
+  teleporting: "<gray>Suche einen sicheren Ort in <yellow>%dim%</yellow> ..."
+  teleported: "<green>Teleportiert nach <yellow>%x% %y% %z%</yellow> in <yellow>%dim%</yellow>."
+  failed: "<red>Es konnte kein sicherer Ort gefunden werden. Versuche es erneut."
+  cooldown: "<red>Bitte warte noch <yellow>%time%</yellow>."
+  already-running: "<red>Du wirst bereits teleportiert."
+  # Admin
+  now-locked: "<yellow>%dim%</yellow> <gray>wurde <red>gesperrt</red>."
+  now-locked-timer: "<yellow>%dim%</yellow> <gray>wurde für <yellow>%time%</yellow> <red>gesperrt</red>."
+  now-unlocked: "<yellow>%dim%</yellow> <gray>wurde <green>entsperrt</green>."
+  already-unlocked: "<yellow>%dim%</yellow> <gray>ist bereits entsperrt."
+  broadcast-locked: "<red>%dim% wurde gesperrt!"
+  broadcast-locked-timer: "<red>%dim% wurde gesperrt! <gray>Öffnet in <yellow>%time%</yellow>."
+  broadcast-unlocked: "<green>%dim% ist jetzt wieder offen!"
+  reloaded: "<green>Konfiguration neu geladen."
