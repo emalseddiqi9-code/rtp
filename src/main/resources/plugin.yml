@@ -1,0 +1,22 @@
+name: RtpLock
+version: '${project.version}'
+main: de.rtplock.RtpLockPlugin
+api-version: '1.21'
+description: Random Teleport für Overworld, Nether und End mit Lock und Timer
+commands:
+  rtp:
+    description: Zufällig teleportieren und Dimensionen sperren
+    usage: /rtp <world|nether|end>
+permissions:
+  rtplock.use:
+    description: /rtp benutzen
+    default: true
+  rtplock.admin:
+    description: Dimensionen sperren, entsperren und Timer setzen
+    default: op
+  rtplock.bypass.lock:
+    description: Gesperrte Dimensionen trotzdem benutzen
+    default: op
+  rtplock.bypass.cooldown:
+    description: Kein Cooldown
+    default: op
